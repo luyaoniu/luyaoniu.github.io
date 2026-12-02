@@ -16,7 +16,7 @@ All courses at the University of Washington.
 - **TECHIN 515 — Hardware Software Lab II** (Spring 2025–2026). Designing labs, giving weekly lectures, and mentoring course projects.
 - **TECHIN 510 — Programming for Digital and Physical User Interfaces** (Spring 2025–2026). Designing labs, giving weekly lectures, and mentoring course projects.
 - **TECHIN 513 — Data Management and Signal Processing** (Winter 2025–2026). Weekly lectures and course materials.
-- **TECHIN 509 — Technology Foundations** (Fall 2024–2026). Fundamental programming skills in Python for software development and data analysis, visualization, and manipulation.
+- **TECHIN 509 — Technology Foundations** (Fall 2024–2025). Fundamental programming skills in Python for software development and data analysis, visualization, and manipulation.
 - **TECHIN 512 — Introduction to Sensors and Circuits** (Fall 2024). Connecting digital systems to the physical world through sensors and microcontrollers; sensor selection and hardware system design.
 - **EE 342 — Signals, Systems, and Data II** (Winter 2024). Discrete signal processing: z-transform, DFT, DTFT, and analysis of discrete-time linear systems. *Rating: 4.8 / 5.*
 - **EE 241 — Programming for Signal and Information Processing Applications** (Spring 2023). Fundamental Python programming through hands-on signal and information processing projects. *Rating: 4.5 / 5.*
