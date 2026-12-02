@@ -32,7 +32,8 @@ My research aims to develop scalable algorithms and methodologies to establish t
 
 ## Awards and Honors
 
-- **Honorable Mention**, NeurIPS Human-AI Alignment (Bi-Align) Workshop, 2025
+- **Best Paper Award**, Agents4Science, 2025 — *BadScientist*
+- **Honorable Mention**, ICLR Bidirectional Human-AI Alignment (Bi-Align) Workshop, 2025 — *SafeChain*
 - **Outstanding Mentorship Award**, Department of Electrical and Computer Engineering, University of Washington, 2023
 - **Certification of Reproducibility Badge**, ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS), 2022
 - **Best Paper Session**, ACM/IEEE International Conference on Cyber-Physical Systems (ICCPS), 2020
