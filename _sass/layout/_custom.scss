@@ -1,0 +1,133 @@
+/* ==========================================================================
+   SITE-SPECIFIC STYLES
+   ========================================================================== */
+
+/* Menu: wrap onto a second line instead of hiding links */
+#main-nav .visible-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .masthead__menu-item--lg {
+    padding-right: 1em;
+  }
+}
+
+.greedy-nav .theme-button {
+  position: static;
+  width: 2.5rem;
+  color: var(--global-masthead-link-color);
+
+  &:focus-visible {
+    outline: 2px solid var(--global-link-color);
+  }
+}
+
+@media (max-width: 600px) {
+  #main-nav .visible-links {
+    .masthead__menu-item--lg {
+      flex: 1 0 60%;
+
+      a {
+        display: inline-block; // keep the underline as wide as the name
+      }
+    }
+
+    .theme-button {
+      margin-right: 0;
+    }
+
+    /* Name and theme button on the first line, page links on the second */
+    #theme-toggle {
+      order: 1;
+    }
+
+    .masthead__menu-item:not(.persist) {
+      order: 2;
+
+      a {
+        margin: 0 1.25rem 0 0;
+      }
+    }
+  }
+}
+
+/* Phone profile: show contact links instead of hiding them behind "Follow" */
+@media (max-width: 924px) {
+  .sidebar {
+    padding-top: 0 !important; // main.min.js sets an inline value
+  }
+
+  .author__urls-wrapper {
+    display: block;
+    cursor: auto;
+
+    button {
+      display: none;
+    }
+  }
+
+  .author__urls {
+    display: flex !important; // main.min.js may toggle this inline
+    flex-wrap: wrap;
+    gap: 0 1.25em;
+    position: static;
+    margin: 0.5em 0 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+
+    &:before,
+    &:after {
+      display: none;
+    }
+  }
+}
+
+/* Publications */
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1.5em;
+
+  &[hidden] {
+    display: none;
+  }
+
+  button {
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--global-dark-border-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    font-size: 0.8em;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-color: var(--global-link-color);
+      background: var(--global-link-color);
+      color: var(--global-bg-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-link-color);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.page__content [hidden] {
+  display: none;
+}
+
+.page__content li[data-topics] {
+  margin-bottom: 1em;
+}
+
+details summary {
+  margin-bottom: 1em;
+  cursor: pointer;
+}

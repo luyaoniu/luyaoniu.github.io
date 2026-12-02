@@ -147,7 +147,9 @@ def test_publication_line_renders_note():
         "note": "Oral Presentation",
     }
     md = render_publications_markdown([entry])
-    assert '- **Luyao Niu**. "A Paper." *ACL*, 2025. **Oral Presentation.**' in md
+    assert "**A Paper**<br>" in md
+    assert "**Luyao Niu**<br>" in md
+    assert "*ACL*, 2025. **Oral Presentation.**" in md
     assert "equal contribution" not in md
 
 
@@ -157,7 +159,7 @@ def test_render_authors_others_becomes_et_al():
 
 def test_question_mark_title_gets_no_extra_period():
     entry = {"ENTRYTYPE": "inproceedings", "author": "Li, Bo", "title": "Can it?", "booktitle": "X", "year": "2026"}
-    assert '"Can it?"' in render_publications_markdown([entry])
+    assert "**Can it?**<br>" in render_publications_markdown([entry])
 
 
 def test_venue_braces_are_stripped():
@@ -169,3 +171,40 @@ def test_publications_page_redirects_legacy_url():
     md = render_publications_markdown(parse_bib(FIXTURES / "sample.bib"))
     front_matter = md.split("---")[1]
     assert "redirect_from:\n  - /publications.html" in front_matter
+
+
+def _entry(**fields):
+    base = {"ENTRYTYPE": "inproceedings", "author": "Niu, Luyao", "title": "T", "booktitle": "ACL", "year": "2025"}
+    return {**base, **fields}
+
+
+def test_title_comes_before_authors():
+    md = render_publications_markdown([_entry(title="My Title")])
+    assert md.index("**My Title**") < md.index("**Luyao Niu**")
+
+
+def test_topics_become_data_attribute_and_filter_buttons():
+    md = render_publications_markdown([_entry(topics="llm-safety, agents")])
+    assert 'data-topics="llm-safety agents"' in md
+    assert 'data-topic="llm-safety"' in md
+    assert 'data-topic="agents"' in md
+    # Topics no paper uses get no button
+    assert 'data-topic="control"' not in md
+
+
+def test_unknown_topic_is_rejected():
+    with pytest.raises(ValueError, match="not-a-topic"):
+        render_publications_markdown([_entry(topics="not-a-topic")])
+
+
+def test_no_filter_bar_without_topics():
+    assert "pub-filters" not in render_publications_markdown([_entry()])
+
+
+def test_featured_yaml_is_valid_with_equal_marks_and_quotes():
+    yaml = pytest.importorskip("yaml")
+    entry = _entry(author="Niu$^*$, Luyao", title='Say "hi"', featured="true", summary="One line.")
+    data = yaml.safe_load(render_featured_yaml([entry]))
+    assert data[0]["authors"] == "**Luyao Niu**\\*"
+    assert data[0]["title"] == 'Say "hi"'
+    assert data[0]["summary"] == "One line."

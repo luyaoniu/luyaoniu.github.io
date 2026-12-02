@@ -8,6 +8,7 @@ baseurl: ""
 repository: "luyaoniu/luyaoniu.github.io"
 locale: en-US
 search: false
+share_image: "/images/profile.jpg"
 masthead_title: "Luyao Niu"
 
 # Author / sidebar
@@ -17,6 +18,7 @@ author:
   bio: "Assistant Teaching Professor, ECE, University of Washington."
   location: "Seattle, WA"
   email: "luyaoniu@uw.edu"
+  github: "luyaoniu"
   googlescholar: "https://scholar.google.com/citations?user=nSFafMoAAAAJ&hl=en&oi=ao"
 
 # Build

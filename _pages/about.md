@@ -1,28 +1,46 @@
 ---
 permalink: /
 title: "About"
+seo_title: "Luyao Niu - Assistant Teaching Professor, UW ECE"
 author_profile: true
 redirect_from:
   - /about/
   - /about.html
 ---
 
-I am an Assistant Teaching Professor in the Department of Electrical and Computer Engineering at the University of Washington. Before that, I was a Postdoctoral Scholar in the Network Security Lab at UW, advised by Prof. Radha Poovendran. I received my Ph.D. in 2022 under the supervision of Prof. Andrew Clark in the Department of Electrical and Computer Engineering at Worcester Polytechnic Institute, and an M.S. in Electrical and Computer Engineering from the same institution.
+I am an Assistant Teaching Professor in the Department of Electrical and Computer Engineering at the University of Washington. Before that, I was a Postdoctoral Scholar in the Network Security Lab at UW, advised by [Prof. Radha Poovendran](https://people.ece.uw.edu/radha/index.html). I received my Ph.D. in 2022 under the supervision of [Prof. Andrew Clark](https://awclark587.wixsite.com/mysite) in the Department of Electrical and Computer Engineering at Worcester Polytechnic Institute, and an M.S. in Electrical and Computer Engineering from the same institution.
 
-My research aims to develop scalable algorithms and methodologies to establish trustworthy autonomy in adversarial environments, spanning (1) safe AI, (2) verification and robust control, and (3) resilience of cyber systems. These solutions draw on artificial intelligence, optimization and control, cybersecurity, game theory, formal methods, and mechanism design, with applications in robotics, power systems, and smart transportation.
+My research aims to make AI and autonomous systems trustworthy, even when someone is trying to break them. I work in three areas:
+
+- **Safe and capable AI:** safety of large language models, AI agents and how to test them, and data for training and reasoning.
+- **Verification and robust control:** methods that help robots and other autonomous systems stay safe and meet their goals.
+- **Resilient cyber-physical systems:** protecting systems such as power grids and transportation from attacks and faults.
+
+Students and collaborators interested in these topics are welcome to [email me](mailto:{{ site.author.email }}).
 
 ## News
 
-{% for item in site.data.news %}
+{% for item in site.data.news limit: 6 %}
 - **{{ item.date }}** — {{ item.text }}
 {% endfor %}
+
+<details markdown="1">
+<summary>Older news</summary>
+
+{% for item in site.data.news offset: 6 %}
+- **{{ item.date }}** — {{ item.text }}
+{% endfor %}
+
+</details>
 
 {% if site.data.featured_publications and site.data.featured_publications.size > 0 %}
 ## Featured Publications
 
 {% for pub in site.data.featured_publications %}
-- {{ pub.authors }}. "{{ pub.title }}." *{{ pub.venue }}*, {{ pub.year }}.{% if pub.links %} {{ pub.links }}{% endif %}
+- **{{ pub.title }}**<br>{% if pub.summary != "" %}{{ pub.summary }}<br>{% endif %}{{ pub.authors }}<br>*{{ pub.venue }}*, {{ pub.year }}.{% if pub.links != "" %}<br>{{ pub.links }}{% endif %}
 {% endfor %}
+
+[See all publications](/publications/)
 {% endif %}
 
 ## Grants and Funding
